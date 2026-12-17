@@ -45,16 +45,14 @@ Flat-rate subscriptions still crush pay-as-you-go API pricing, though the gap be
 - **[Google AI Studio](https://aistudio.google.com/):** Still a good scratchpad for testing prompts and prototypes (free tier covers lightweight models up to ~250 req/day, and free prompts can be used for training).
 - **[Perplexity Education Pro](https://www.perplexity.ai/help-center/en/articles/12590157-what-is-education-pro):** $10/mo (50% off) for verified students via SheerID on desktop web. Great for quick doc lookups and source discovery. Here's my [referral link](https://plex.it/referrals/8N3ELADE) if you want to help me out.
 
-## What Actually Matters
-
-A lot of the old advice (like configuring LSPs or micromanaging prompts) barely moves the needle anymore. Stick to the four things that do:
+## Habits That Actually Matter
 
 - **Put an `AGENTS.md` in the repo:** List your build/test commands, style rules, and gotchas once so you aren't repeating them every session.
 - **One branch or worktree per task:** If you run agents in parallel, isolate them so they don't overwrite each other's files. Use an app like the [Codex app](https://developers.openai.com/codex/app) or [T3 Code](https://t3.codes/) if you're juggling multiple sessions.
 - **Verify for real:** Make the agent run tests, type checks, builds, and browser checks, then read the diff yourself.
 - **Watch data policies on free tiers:** Don't paste credentials, private work code, or unpublished research into free tools that train on your prompts.
 
-*(Bonus: [Wispr Flow](https://wisprflow.ai) is still great for dictating specs and code context instead of typing—[referral link](https://wisprflow.ai/r?ARIO16). If you want my actual reusable instructions, skills, and workflows, check out **[Compass](https://github.com/ariobarin/compass)**.)*
+*(Bonus: [Wispr Flow](https://wisprflow.ai) is great for dictating specs and code context instead of typing ([referral link](https://wisprflow.ai/r?ARIO16)). If you want my actual reusable instructions, skills, and workflows, check out **[Compass](https://github.com/ariobarin/compass)**.)*
 
 ## My Workflow
 
