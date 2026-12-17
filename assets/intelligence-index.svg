@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" width="820" height="390" role="img" aria-labelledby="title desc">
+  <title id="title">Artificial Analysis Intelligence Index v5.0.2 (December 2026)</title>
+  <desc id="desc">Artificial Analysis Intelligence Index v5.0.2 scores as of December 2026: Claude Fable 5.2 (Max) 65, GPT-6.3 Astra (Max) 64, Gemini 4 Neon (Xhigh) 62, Gemini 4 Carbon (High) 60, Claude Opus 5.5 (Max) 59.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .card { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .subtitle { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .label { font: 600 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e6edf3; }
+      .sublabel { font: 400 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .val { font: 700 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .grid { stroke: #21262d; stroke-width: 1; }
+      .axis { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #6e7681; }
+      .footer { font: 400 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #6e7681; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="820" height="390" rx="12"/>
+  <rect class="card" x="12" y="12" width="796" height="366" rx="10"/>
+
+  <!-- Header -->
+  <text class="title" x="34" y="48">Artificial Analysis Intelligence Index v5.0.2 (Dec 2026)</text>
+  <text class="subtitle" x="34" y="70">Composite frontier &amp; coding benchmark score (higher is better) · API pricing per 1M input / output tokens</text>
+
+  <!-- Plot area: x=280 to x=700 (width=420 -> max 70 => 6 px per point) -->
+  <!-- Gridlines: 0, 20, 40, 60, 70 -->
+  <line class="grid" x1="280" y1="92" x2="280" y2="322"/>
+  <line class="grid" x1="400" y1="92" x2="400" y2="322"/>
+  <line class="grid" x1="520" y1="92" x2="520" y2="322"/>
+  <line class="grid" x1="640" y1="92" x2="640" y2="322"/>
+  <line class="grid" x1="700" y1="92" x2="700" y2="322"/>
+
+  <text class="axis" x="280" y="340" text-anchor="middle">0</text>
+  <text class="axis" x="400" y="340" text-anchor="middle">20</text>
+  <text class="axis" x="520" y="340" text-anchor="middle">40</text>
+  <text class="axis" x="640" y="340" text-anchor="middle">60</text>
+  <text class="axis" x="700" y="340" text-anchor="middle">70</text>
+
+  <!-- Row 1: Claude Fable 5.2 (Max) = 65 -> 390px -->
+  <text class="label" x="34" y="118">Claude Fable 5.2 (Max)</text>
+  <text class="sublabel" x="34" y="135">Anthropic · Ultra-frontier</text>
+  <rect x="280" y="102" width="390" height="28" rx="6" fill="#C86446"/>
+  <text class="val" x="682" y="121">65</text>
+
+  <!-- Row 2: GPT-6.3 Astra (Max) = 64 -> 384px -->
+  <text class="label" x="34" y="164">GPT-6.3 Astra (Max)</text>
+  <text class="sublabel" x="34" y="181">OpenAI · $10 / $50 · 3D/Video/Audio</text>
+  <rect x="280" y="148" width="384" height="28" rx="6" fill="#10A37F"/>
+  <text class="val" x="676" y="167">64</text>
+
+  <!-- Row 3: Gemini 4 Neon (Xhigh) = 62 -> 372px -->
+  <text class="label" x="34" y="210">Gemini 4 Neon (Xhigh)</text>
+  <text class="sublabel" x="34" y="227">Google · $3 / $15 · Antigravity default</text>
+  <rect x="280" y="194" width="372" height="28" rx="6" fill="#4285F4"/>
+  <text class="val" x="664" y="213">62</text>
+
+  <!-- Row 4: Gemini 4 Carbon (High) = 60 -> 360px -->
+  <text class="label" x="34" y="256">Gemini 4 Carbon (High)</text>
+  <text class="sublabel" x="34" y="273">Google · $4 / $20 · Heavyweight</text>
+  <rect x="280" y="240" width="360" height="28" rx="6" fill="#669DF6"/>
+  <text class="val" x="652" y="259">60</text>
+
+  <!-- Row 5: Claude Opus 5.5 (Max) = 59 -> 354px -->
+  <text class="label" x="34" y="302">Claude Opus 5.5 (Max)</text>
+  <text class="sublabel" x="34" y="319">Anthropic · $4 / $20 · Daily workhorse</text>
+  <rect x="280" y="286" width="354" height="28" rx="6" fill="#D97757"/>
+  <text class="val" x="646" y="305">59</text>
+
+  <!-- Footer -->
+  <text class="footer" x="34" y="366">Source: Artificial Analysis Intelligence Index v5.0.2 (December 2026) · Composite includes FrontierCode-AA &amp; Terminal-Bench.</text>
+</svg>

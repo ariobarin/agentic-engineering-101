@@ -1,224 +1,82 @@
 # Agentic Engineering 101: AI Coding Tools for Students
 
-A guide to AI coding agents for university students who get ridiculous amounts of free compute, credits, and trials. Seriously, use the hell out of the student perks while you still have them. These companies are lighting money on fire to win users. You might as well stand near the fire.
+A guide to AI coding tools for university students. You get a lot of free credits and student promos with a `.edu` email, and the paid flat-rate plans give way more usage than paying API rates directly.
 
-> Last reviewed: July 13, 2026. Pricing, quotas, models, and student offers change constantly. The numbers below are approximate on purpose. Approximate does not mean useless.
+> Last reviewed: December 17, 2026.
 
 ## Quick Reference
 
-| Tool | What you actually get | Best for | Student perk |
-|------|------------------------|----------|--------------|
-| **OpenAI Codex** | **Plus $20:** roughly **$700/month** API-retail equivalent at the ceiling. **Pro 5x $100:** roughly **$3,500/month**. **Pro 20x $200:** up to roughly **$14,000/month**. | Best overall. Long tasks, repo-wide work, parallel agents, worktrees, PRs. | [Eligible US and Canadian university students get $100 in ChatGPT credits for Codex](https://developers.openai.com/community/students) |
-| **Claude Code** | **Pro $20:** roughly **$400/month** API-retail equivalent. **Max 5x $100:** roughly **$2,000/month**. **Max 20x $200:** up to roughly **$8,000/month**. Limits reset every five hours, with weekly and monthly caps possible. | Precise edits, planning, front-end work, taste. | Mostly institution-wide through [Claude for Education](https://claude.com/solutions/education), not a universal individual discount |
-| **GitHub Copilot** | Free gives 2,000 completions/month. Pro $10 includes **$15** in monthly AI credits, Pro+ $39 includes **$70**, Max $100 includes **$200**. | IDE integration, autocomplete, boring reliability. | [Copilot Student is free for verified students](https://github.com/education/students) |
-| **Cursor** | Free tier, then Pro starts at $20/month with a bundled model-usage bucket and metered overage. Cursor does not publish a clean API-dollar equivalent anymore. | Fast editor-first experiments and quick changes. | The blanket free year is dead. Current student discounts are event promotions through [Cursor Students](https://cursor.com/students) |
-| **OpenCode** | The app is open source. Use free models or plug in whatever provider is cheapest this week. | Best open, provider-flexible terminal UX. Parallel sessions are excellent. | Free to install |
-| **Gemini CLI** | **60 requests/minute and 1,000 requests/day** with a personal Google account. That is an absurd free allowance even if the UX is still clunky. | Free terminal backup, huge context, Google Search grounding. | No student verification required |
-| **Google Antigravity** | Plan-dependent limits. Google AI plans expand them, but Google still does not publish a useful universal dollar equivalent. | Planning and agent-first IDE experiments. | Often bundled into Google AI plans |
-| **Google AI Studio** | Free access varies by model and region, and the limits are still difficult to hit for ordinary prototyping. | Prompting, model testing, one-off prototypes. | Free tier |
-| **Perplexity Education Pro** | Discounted Pro access for verified students and educators. | Research, source discovery, and getting unstuck before coding. | [Education Pro](https://www.perplexity.ai/help-center/en/articles/12590157-what-is-education-pro) |
+| Tool | Pricing | What it's good for | Student perk |
+|------|---------|--------------------|--------------|
+| **Claude Code** | Pro $20/mo ($17 annual), Max $100/mo, Ultra $200/mo | Daily driver (Opus 5.5), best usage limits, front-end work | Mostly school-wide via [Claude for Education](https://claude.com/solutions/education) |
+| **OpenAI Codex** | Free / Go $8 / Plus $20 / Pro 100, 200, 500 | Multi-file repos, Persistent Mode (`∞`), video/audio/3D with GPT-6.3 Astra | [$100 in Codex credits](https://developers.openai.com/community/students) (US/Canada) |
+| **Google Antigravity** | Free ($0), AI Pro $19.99/mo, AI Ultra $99.99 / $199.99 | Gemini 4 models, high limits on Ultra, replaced personal Gemini CLI | [Up to 1 year free Google AI Pro (US) / AI Plus](https://gemini.google/students/) |
+| **GitHub Copilot** | Free (2k completions/mo), Pro $10, Pro+ $39, Max $100 | IDE autocomplete and backup credits | [Free for verified students](https://github.com/education/students) (unlimited completions + 200 credits/mo) |
+| **Grok Build (formerly Cursor)** | X Subscription: Free, Plus $8, Premium $30, Super $100, Ultra $200 | Fast editor if you already pay for X/Grok | Free-year deal ended; occasional events via [Cursor Students](https://cursor.com/students) |
+| **OpenCode** | Free & open source (BYO keys or free models) | Terminal agent that isn't tied to one provider | Free |
+| **Perplexity Education Pro** | $10/mo (50% off Pro via SheerID on web) | Looking up docs and sources | [Education Pro](https://www.perplexity.ai/help-center/en/articles/12590157-what-is-education-pro) |
 
-### What “API-retail equivalent” means
+## Subscription Value & Benchmarks
 
-It means: if you bought the same token volume through the public API, what would the retail bill look like?
+[SemiAnalysis limit-tested the $200 tiers in late 2026](https://x.com/SemiAnalysis_/status/2128294233232585031) and converted maxed-out monthly usage into API list prices. Compared to mid-2026, OpenAI cut limits on ChatGPT Pro 200 (and added a $500 tier), while Anthropic and Google kept huge allowances on their $200 plans.
 
-It does **not** mean OpenAI or Anthropic literally spent that much serving you. API prices include margin. It is still the only sane common unit for comparing subscriptions that hide their real token allowances behind “5x usage,” rolling windows, and vibes.
+![What $200/Month Actually Buys (API-Retail Equivalent)](./assets/subscription-value.svg)
 
-[SemiAnalysis bought every OpenAI and Anthropic subscription tier](https://x.com/SemiAnalysis_/status/2064815044085318040), ran long-horizon coding tasks until the weekly limits were dead, then converted the consumed tokens to API retail prices. Their measured ceilings were roughly **$14,000/month for ChatGPT Pro 20x** and **$8,000/month for Claude Max 20x**. [Tom's Guide](https://www.tomsguide.com/ai/the-math-doesnt-work-why-your-usd200-ai-subscription-is-secretly-worth-thousands) and [Tom's Hardware](https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-costs-spike-as-subscriptions-hit-pricing-wall-firms-turn-towards-chinese-llms-open-source-models-to-extend-budget) both reported the methodology and results.
+*(That 5x+ gap is on daily-driver models like Opus 5.5 vs. GPT-6.1 Sol. Flagship limits for Fable vs. GPT-6 Astra are closer, Anthropic caps Fable at 50% of your weekly limit, and labs A/B-test limits all the time.)*
 
-The lower-tier estimates in this guide are simple linear approximations from those measured 20x ceilings and the providers' official 1x, 5x, and 20x ratios:
+![Artificial Analysis Intelligence Index v5.0.2 (Dec 2026)](./assets/intelligence-index.svg)
 
-| Plan | Subscription price | Rough API-retail ceiling | Retail value / price |
-|------|--------------------|---------------------------|----------------------|
-| ChatGPT Plus | $20/month | ~$700/month | ~35x |
-| ChatGPT Pro 5x | $100/month | ~$3,500/month | ~35x |
-| ChatGPT Pro 20x | $200/month | ~$14,000/month measured by SemiAnalysis | ~70x |
-| Claude Pro | $20/month | ~$400/month | ~20x |
-| Claude Max 5x | $100/month | ~$2,000/month | ~20x |
-| Claude Max 20x | $200/month | ~$8,000/month measured by SemiAnalysis | ~40x |
-
-Real usage is not perfectly linear. Model choice, caching, task length, hidden reasoning, tool calls, and provider throttling all matter. Use the number. Do not worship the number.
-
-## Tier 1: Worth Paying For
-
-### [OpenAI Codex](https://openai.com/codex/)
-
-This is still the best overall coding agent. Not “one of the best.” The best.
-
-Codex is strongest when the task is bigger than one file: understanding a repository, planning a change, editing across the codebase, running tests, opening pull requests, working in separate worktrees, and delegating independent work to subagents. It is the tool I trust most to take a real engineering task from “here is the problem” to “here is the verified diff.”
-
-The limits are also ridiculous. OpenAI officially sells Plus at $20, Pro 5x at $100, and Pro 20x at $200. SemiAnalysis managed to push the 20x tier to roughly $14,000 of API-equivalent token usage in a month. Even if your workload only extracts a fraction of that, the subscription economics are completely insane.
-
-The weak spot is still front-end taste. Codex can build the UI, but it gets sloppy when the visual details matter. For polished front-end work, I still prefer Claude, then I verify the result in a real browser instead of trusting a screenshot and a victory speech.
-
-The student deal is real: verified university students in the US and Canada can claim **$100 in ChatGPT credits for Codex**. These are not API credits. They extend Codex usage in ChatGPT and expire 12 months after the grant date.
+## Notes on Each Tool
 
 ### [Claude Code](https://claude.com/product/claude-code)
+What I use every day. **Opus 5.5** came out in September 2026 and has held up as the main workhorse since—fast, reliable, and much better at front-end UI than OpenAI's models. Max ($100) includes $100/mo in API credits, and Ultra ($200) drops the 5-hour rolling cap for verified accounts and includes $200/mo in API credits. Switch to **Fable 5.2** when Opus gets stuck on something hard.
 
-Claude Code is still really, really good. Its planning is excellent, its edits are precise, and it has better visual taste than Codex. When I care about front-end polish or I want a careful surgical change instead of an agent bulldozing through the repository, Claude is usually my second tool.
-
-The annoying part is the meter. Claude Pro resets every five hours and Anthropic says a light chat workload gets around 45 short messages per window. Max 5x gets at least 225, and Max 20x gets at least 900. Those are chat-style estimates, not coding sessions. Claude Code burns through context, tool calls, and hidden work much faster, so do not look at “900 messages” and imagine 900 giant repo tasks.
-
-The subscription is still an absurd deal. SemiAnalysis measured the $200 Max 20x ceiling at roughly $8,000/month in API-retail usage. The rough linear equivalents are about $400 for Pro and $2,000 for Max 5x.
-
-There is no universal individual student discount. The real education route is [Claude for Education](https://claude.com/solutions/education), which is sold to universities. If your school has it, great. If not, yelling “but I am a student” at the pricing page does nothing.
-
-### [Cursor](https://cursor.com/)
-
-Cursor is still great for random vibe-coding experiments and fast editor changes. The UX is polished, Tab is useful, and sometimes you just want to stay inside a VS Code-shaped thing instead of living in a terminal.
-
-It is not my main tool anymore. The old automatic one-year-free student deal is gone, and Cursor's current pricing is deliberately less clean than the old “you get about this much API credit” model. Pro starts at $20, each tier includes a model-usage bucket, and overage is billed after that. Cursor itself recommends Pro+ for daily agent use and Ultra for power users.
-
-So the honest summary is simple: start free, pay if the editor workflow clicks for you, and watch the usage meter. Do not pretend the current student page is still the old deal. It is not.
-
-## Tier 2: Ridiculous Value Because It Is Free or Subsidized
-
-### [GitHub Copilot](https://github.com/features/copilot)
-
-Copilot is boring in the best possible way. It is everywhere, it integrates with the IDE, and verified students get it free.
-
-The current consumer plans are also unusually transparent: Pro costs $10 and includes $15 in monthly AI credits, Pro+ costs $39 and includes $70, and Max costs $100 and includes $200. The free plan gives 2,000 completions per month. GitHub finally put actual dollar-denominated usage numbers on the page instead of making everyone reverse-engineer “premium request multipliers.” Good.
-
-Would I choose Copilot over Codex for serious autonomous work? No. Would I install it for free as a student? Obviously. Not doing that is just leaving value on the table for no reason.
-
-### [Gemini CLI](https://github.com/google-gemini/gemini-cli)
-
-The UX is still clunky. The free allowance is still stupidly good.
-
-A personal Google account gets **60 requests per minute and 1,000 requests per day**, plus Gemini models with a one-million-token context window, shell and file tools, web fetching, Google Search grounding, and MCP support. That is not a cute demo tier. That is enough free usage to make it a serious backup agent.
-
-I would not make it my primary tool unless the experience improves, but when the good subscriptions are tapped out or the task benefits from huge context and Google Search, use it.
-
-### [OpenCode](https://opencode.ai/)
-
-OpenCode has one of the best terminal interfaces in the category. It feels a lot like Claude Code, supports LSP, runs multiple sessions in parallel, and lets you connect different providers instead of marrying one company forever.
-
-The app is free and open source. Model usage depends on what you connect. Use the free models for disposable work, then route hard tasks to a stronger provider when the cheap model starts hallucinating its way through the type system.
-
-## Tier 3: Useful, But Not My Main Coding Agent
+### [OpenAI Codex](https://openai.com/codex/)
+Still very strong on multi-file repos and long unattended runs with **Persistent Mode (`∞`)**. **GPT-6.3 Astra** is also crazy good at video, audio, and 3D work (writing code to generate 3D models, animations, and multi-pass renders). The downside now is the tighter limits on Pro 200 unless you pay for Pro 500 or buy extra ChatGPT credits. If you're a student in the US or Canada, definitely claim the [$100 in free Codex credits](https://developers.openai.com/community/students).
 
 ### [Google Antigravity](https://antigravity.google/)
+Google moved personal accounts off the old **Gemini CLI** (the 1,000 req/day free personal login is gone; `gemini-cli` is enterprise/API-key only now) and into Antigravity. It runs **Gemini 4** (Hydrogen on Free, Neon as the paid default, Carbon for heavy tasks, plus Orchestrator routing to save quota). Google doubled Carbon's quota weight in early December, though Neon and Hydrogen stayed the same. You can also plug in an AI Studio API key, and Google's [student AI Pro promo](https://gemini.google/students/) works directly in Antigravity.
 
-Antigravity is Google's agent-first development environment. It is decent for planning and experiments. The UX is not good enough for me to live in it, and the public limits are too plan-dependent to pretend there is one clean dollar figure.
+### [GitHub Copilot](https://github.com/features/copilot)
+Free for verified students through [GitHub Education](https://github.com/education/students). Paid plans use $0.01 AI credits ($15 on Pro, $70 on Pro+, $200 on Max). Even if you do agent work in Claude Code or Codex, install Copilot for free IDE autocomplete.
 
-Use it when it is bundled into something you already pay for. Do not buy an entire Google plan just because one marketing page says “agentic.”
+### [OpenCode](https://opencode.ai/)
+Free, open-source terminal agent with good parallel session support. Nice if you want to plug in free models, local models, or swap API providers freely.
 
-### [Google AI Studio](https://aistudio.google.com/)
+### [Grok Build](https://cursor.com/) (formerly Cursor)
+SpaceX acquired Cursor, renamed it Grok Build, and moved billing into **The X Subscription**. Plus ($8) only gives you Grok models; using Claude, GPT, or Gemini requires Premium ($30+) *plus* paying API list prices on top. Unless you already pay for X/Grok, just use Claude Code or Codex directly.
 
-AI Studio is excellent for testing prompts, comparing models, playing with long context, and building quick API prototypes. It is not a replacement for a repository-aware coding agent.
+### [Google AI Studio](https://aistudio.google.com/) & [Perplexity Education Pro](https://www.perplexity.ai/help-center/en/articles/12590157-what-is-education-pro)
+AI Studio is handy for quick prompt tests (free tier gives ~250 req/day on lightweight models, and free prompts can be used for training). Perplexity Education Pro is $10/mo via SheerID on desktop web for looking up docs ([referral link](https://plex.it/referrals/8N3ELADE)).
 
-The free usage can be enormous depending on the model and region. Treat it as a lab bench, not your main workshop.
+## Workflow & Setup
 
-### [Perplexity Education Pro](https://www.perplexity.ai/help-center/en/articles/12590157-what-is-education-pro)
+| Task | Tool |
+|------|------|
+| Everyday coding, planning, front-end | **Claude Code (Opus 5.5)** |
+| Hard reasoning | **Claude Fable 5.2** or **GPT-6.3 Astra** |
+| Video, audio, 3D models/animations, Persistent Mode | **OpenAI Codex (GPT-6.3 Astra)** |
+| Free student AI Pro / Gemini 4 | **Google Antigravity** |
+| Free IDE autocomplete | **GitHub Copilot** |
+| Docs & research | **Perplexity** |
 
-Perplexity is not my coding agent. It is my “find the source, compare the docs, and stop guessing” tool.
+A few practical things worth doing:
+- Keep an `AGENTS.md` in your repo with build/test commands and project rules so you don't repeat them every session.
+- Use a separate git branch or worktree for each parallel agent, and an app like the [Codex app](https://developers.openai.com/codex/app) or [T3 Code](https://t3.codes/) if you run several sessions at once.
+- Have the agent run your tests, build, and browser checks, then actually read the diff.
+- Check privacy settings on free tiers before pasting private code or credentials.
 
-The old free-year student deal is gone. The current offer is Education Pro, a discounted plan for verified students and educators. Still useful, just not the lottery ticket it used to be.
-
-Here is my [Perplexity referral link](https://plex.it/referrals/8N3ELADE) if you want to help me out.
-
-## Pro Tips
-
-### Put Instructions in the Repository
-
-Stop pasting a giant system prompt into every new session. Put an `AGENTS.md` or the tool-specific equivalent in the repository.
-
-Include the actual setup commands, test commands, style rules, architecture boundaries, dangerous areas, and definition of done. The agent should not have to rediscover your project every time like it woke up with amnesia.
-
-### Use LSP
-
-LSP stands for Language Server Protocol. It gives the agent real-time information about type errors, missing imports, symbols, and syntax.
-
-Turn it on. An agent with LSP can catch mistakes while writing. An agent without it is guessing, running the build, failing, and acting surprised.
-
-### Use Skills and Subagents
-
-Skills are reusable workflows. Subagents are fresh workers for narrow jobs.
-
-Use them for independent research, implementation, tests, review, migrations, or separate bug fixes. Do not spawn eight agents into the same branch and call it orchestration. That is just a race condition with a chat interface.
-
-Useful starting points:
-
-- [Codex skills](https://learn.chatgpt.com/docs/build-skills)
-- [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
-- [Claude Code skills](https://code.claude.com/docs/en/skills)
-- [Claude Code subagents](https://code.claude.com/docs/en/sub-agents)
-
-### Use One Branch or Worktree per Task
-
-Parallel agents are only useful if they stop stepping on each other.
-
-Give every independent task its own branch or worktree. Keep the scope small. Review through pull requests. Merge after the tests pass. This is not glamorous, but neither is recovering three agents' half-overwritten changes from one dirty working tree.
-
-### Require Verification
-
-“Done” is not evidence.
-
-Make the agent run the tests, linter, type checker, build, and browser checks that matter. Make it report the actual output. Read the diff. Agents are very good at sounding finished five minutes before they are finished.
-
-### Use Agent Apps for Multi-Tasking
-
-If you have twelve terminal windows open like a maniac, use an app that can manage parallel sessions cleanly. The Codex app and T3 Code are interfaces around the agents, not magical new model providers, but the interface matters when you are juggling real work.
-
-### Use Voice Dictation
-
-[Wispr Flow](https://wisprflow.ai) is still excellent for talking through code, file names, and structured instructions without typing everything. Here is my [referral link](https://wisprflow.ai/r?ARIO16).
-
-### Check the Data Policy
-
-Free compute is not charity.
-
-Before feeding a tool private coursework, unpublished research, credentials, client data, or company code, read the current data-use settings. Turn on privacy mode where it exists. Keep secrets out of prompts. “But the model needed my production token” is not a security strategy.
-
-## My Durable Setup: [Compass](https://github.com/ariobarin/compass)
-
-Want the actual setup behind this guide instead of another folder full of random prompts? Use **Compass**.
-
-Compass is my reviewed, portable agent setup. It contains the instructions, agents, skills, workflows, install wiring, and verification scripts I use across Codex and related tools. It is opinionated because generic configuration is usually useless configuration.
-
-## My Workflow
-
-| Situation | Tool |
-|-----------|------|
-| Most coding tasks | **OpenAI Codex** |
-| Starting from scratch and planning carefully | **Codex** or **Claude Code** |
-| Quick, precise edits | **Claude Code** |
-| Front-end work that needs to actually look good | **Claude Code**, then verify in a browser |
-| Random vibe-coding experiments | **Cursor** |
-| IDE autocomplete that costs students nothing | **GitHub Copilot** |
-| Open or provider-flexible terminal workflow | **OpenCode** |
-| Free backup with gigantic limits | **Gemini CLI** |
-| Research and source discovery | **Perplexity** |
-| Durable instructions, skills, and workflows | **Compass** |
-
-The exact model matters less than the engineering loop around it: give the agent real context, isolate the work, make it verify the result, review the diff, and stop accepting confident nonsense as evidence.
+If you want my actual agent instructions, skills, and workflows, they're in **[Compass](https://github.com/ariobarin/compass)**.
 
 ## Sources
 
-### Usage economics
-
-- [SemiAnalysis subscription stress test](https://x.com/SemiAnalysis_/status/2064815044085318040)
-- [Tom's Guide summary of the SemiAnalysis results](https://www.tomsguide.com/ai/the-math-doesnt-work-why-your-usd200-ai-subscription-is-secretly-worth-thousands)
-- [Tom's Hardware summary of the SemiAnalysis results](https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-costs-spike-as-subscriptions-hit-pricing-wall-firms-turn-towards-chinese-llms-open-source-models-to-extend-budget)
-
-### Official pricing and limits
-
-- [ChatGPT pricing](https://chatgpt.com/pricing/)
-- [ChatGPT Pro 5x and 20x tiers](https://help.openai.com/en/articles/9793128)
-- [Codex for Students](https://developers.openai.com/community/students)
-- [Claude pricing](https://claude.com/pricing)
-- [Claude Pro usage limits](https://support.claude.com/en/articles/8324991-about-claude-s-pro-plan-usage)
-- [Claude Max usage limits](https://support.claude.com/en/articles/11014257-about-claude-s-max-plan-usage)
-- [GitHub Copilot pricing](https://github.com/features/copilot/plans)
-- [GitHub Education for students](https://github.com/education/students)
-- [Cursor pricing](https://cursor.com/pricing)
-- [Cursor for Students](https://cursor.com/students)
-- [Gemini CLI](https://github.com/google-gemini/gemini-cli)
-- [OpenCode](https://opencode.ai/)
-- [Perplexity Education Pro](https://www.perplexity.ai/help-center/en/articles/12590157-what-is-education-pro)
-
-Happy coding. Use the credits before somebody in finance notices.
+- [SemiAnalysis late-2026 subscription limit test](https://x.com/SemiAnalysis_/status/2128294233232585031) · [Mid-2026 baseline](https://x.com/SemiAnalysis_/status/2064815044085318040)
+- [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/)
+- [Claude pricing](https://claude.com/pricing) · [ChatGPT pricing](https://chatgpt.com/pricing/) · [Codex for Students](https://developers.openai.com/community/students)
+- [Google Antigravity](https://antigravity.google/) · [Gemini for Students](https://gemini.google/students/)
+- [GitHub Copilot plans](https://github.com/features/copilot/plans) · [GitHub Education](https://github.com/education/students)
+- [Grok Build / Cursor pricing](https://cursor.com/pricing) · [OpenCode](https://opencode.ai/) · [Perplexity Education Pro](https://www.perplexity.ai/help-center/en/articles/12590157-what-is-education-pro)
 
 ## License
 
-This guide is licensed under [Creative Commons Attribution 4.0 International](./LICENSE). Share and adapt it with attribution.
+Licensed under [Creative Commons Attribution 4.0 International](./LICENSE).
